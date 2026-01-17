@@ -2,221 +2,300 @@
 <html>
 <head>
     <title>Task Manager</title>
-    <style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f8;
-        padding: 40px;
-    }
 
-    h1 {
-        color: #333;
-    }
+<style>
+/* Page */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7fb;
+    padding: 30px;
+}
 
-    form {
-        margin-bottom: 20px;
-    }
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
 
-    input[type="text"] {
-        padding: 8px;
-        width: 250px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-    }
+/* Top bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
 
-    button {
-        padding: 8px 12px;
-        border: none;
-        border-radius: 4px;
-        background-color: #007bff;
-        color: white;
-        cursor: pointer;
-    }
+/* Add task form */
+.add-form {
+    display: flex;
+    gap: 10px;
+}
 
-    button:hover {
-        background-color: #0056b3;
-    }
-
-    ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    li {
-        background: white;
-        padding: 12px;
-        margin-bottom: 10px;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    a {
-        text-decoration: none;
-        color: #28a745;
-        font-weight: bold;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    .delete-btn {
-        background-color: #dc3545;
-    }
-
-    .delete-btn:hover {
-        background-color: #b52a37;
-    }
-
-    .complete-btn {
-        background-color: #28a745;
-    }
-
-    .complete-btn:hover {
-        background-color: #1e7e34;
-    }
-
-    .status {
-        font-weight: bold;
-    }
-
-    .pending {
-        color: orange;
-    }
-
-    .completed {
-        color: green;
-    }
-
-
-.priority-low { color: green; }
-.priority-medium { color: orange; }
-.priority-high { color: red; }
-
-.edit-btn {
-    background-color: #0d6efd; 
-    color: white;
-    padding: 6px 12px;
+.add-form input,
+.add-form select {
+    padding: 10px 14px;
     border-radius: 6px;
-    text-decoration: none;
-    font-size: 14px;
-    margin-right: 6px;
-    display: inline-block;
+    border: 1px solid #09050a;
+    font-size: 15px;
 }
 
-.edit-btn:hover {
-    background-color: #0b5ed7;
+.add-form button {
+    padding: 10px 18px;
+    background-color: #8e57db;
+    color: white;
+    border-radius: 6px;
+     border: 1px solid #09050a;
+    cursor: pointer;
+}
+
+.add-form button:hover {
+    background-color: #e09ff7;
 }
 
 
-/* Priority dropdown styling */
-select[name="priority"] {
-    padding: 8px 12px;
+/* Form container */
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* Input field */
+input[type="text"] {
+    padding: 10px 14px;
+    width: 280px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.15);
+}
+
+/* Dropdown */
+select {
+    padding: 10px 14px;
     border-radius: 6px;
     border: 1px solid #ccc;
     font-size: 15px;
     cursor: pointer;
-    background-color: #fff;
+    background-color: white;
+}
+
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.15);
 }
 
 
-select[name="priority"] option[value="Low"] {
-    color: green;
-}
 
-select[name="priority"] option[value="Medium"] {
-    color: orange;
-}
-
-select[name="priority"] option[value="High"] {
-    color: red;
-}
-form input,
-form select,
-form button {
-    margin-right: 8px;
+form button:hover {
+    background-color: #0b5ed7;
 }
 
 
+/* Search */
+.search-box input {
+    width: 260px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.15);
+}
+
+/* Table */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.task-table th {
+    background: #c12aa0;
+    color: white;
+    padding: 14px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.task-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.task-table tr:nth-child(even) {
+    background: #f9fafc;
+}
+
+.task-table tr:hover {
+    background: #eef4ff;
+}
+
+/* Priority */
+.priority-low { color: green; font-weight: bold; }
+.priority-medium { color: orange; font-weight: bold; }
+.priority-high { color: red; font-weight: bold; }
+
+/* Status */
+.status.pending { color: orange; font-weight: bold; }
+.status.completed { color: green; font-weight: bold; }
+
+/* Buttons */
+.edit-btn {
+    background: #0d6efd;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.complete-btn {
+    background: #198754;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+form {
+    display: inline;
+}
 </style>
-
 </head>
+
 <body>
 
 <h1>Task List</h1>
+
 @if ($errors->any())
-    <ul style="color:red;">
-        @foreach ($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
+<ul style="color:red;">
+    @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+    @endforeach
+</ul>
 @endif
 
-<!-- Add Task Form -->
-<form action="/tasks" method="POST">
-    @csrf
+<!-- Top bar -->
+<div class="top-bar">
 
-    <input type="text" name="title" placeholder="Enter task" required>
-
-    <select name="priority" required>
-        <option value="Low">Low</option>
-        <option value="Medium" selected>Medium</option>
-        <option value="High">High</option>
-    </select>
-<button type="submit">
-    Add Task
-</button>
-
-
-</form>
-
-
-<hr>
-
-@if($tasks->count() > 0)
-    <ul>
-        @foreach($tasks as $task)
-        
-<li>
- <strong>{{ $task->title }}</strong>
-
-<span class="priority-{{ strtolower($task->priority) }}">
-    | Priority: {{ $task->priority }}
-</span>
-
-— <span class="status {{ strtolower($task->status) }}">
-    {{ $task->status }}
-</span>
-
-   <a href="/tasks/{{ $task->id }}/edit" class="edit-btn">Edit</a>
-
-
-
-    @if($task->status !== 'Completed')
-        <form method="POST" action="/tasks/{{ $task->id }}/complete" style="display:inline;">
-            @csrf
-            @method('PATCH')
-           <button type="submit" class="complete-btn">Mark Complete</button>
-
-        </form>
-    @endif
-
-    <form method="POST" action="/tasks/{{ $task->id }}" style="display:inline;">
+    <!-- Add Task -->
+    <form action="/tasks" method="POST" class="add-form">
         @csrf
-        @method('DELETE')
-<button type="submit" class="delete-btn">Delete</button>
+        <input type="text" name="title" placeholder="Enter task" required>
+
+        <select name="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <button type="submit" id="addBtn">Add Task</button>
 
     </form>
-</li>
 
+    <!-- Search -->
+    <div class="search-box">
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search tasks..."
+            onkeyup="filterTasks()"
+        >
+    </div>
 
-        @endforeach
-    </ul>
+</div>
+
+@if($tasks->count() > 0)
+
+<table class="task-table">
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    @foreach($tasks as $task)
+        <tr>
+            <td>{{ $task->title }}</td>
+
+            <td class="priority-{{ strtolower($task->priority) }}">
+                {{ $task->priority }}
+            </td>
+
+            <td class="status {{ strtolower($task->status) }}">
+                {{ $task->status }}
+            </td>
+
+            <td>
+                <a href="/tasks/{{ $task->id }}/edit" class="edit-btn">Edit</a>
+
+                @if($task->status !== 'Completed')
+                <form method="POST" action="/tasks/{{ $task->id }}/complete">
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit" class="complete-btn">Complete</button>
+                </form>
+                @endif
+
+                <form method="POST" action="/tasks/{{ $task->id }}">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+    @endforeach
+    </tbody>
+</table>
+
 @else
-    <p>No tasks found.</p>
+<p>No tasks found.</p>
 @endif
+
+<script>
+function filterTasks() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll(".task-table tbody tr");
+
+    rows.forEach(row => {
+        let taskName = row.cells[0].innerText.toLowerCase();
+        row.style.display = taskName.includes(input) ? "" : "none";
+    });
+}
+</script>
+<script>
+document.querySelector('.add-form').addEventListener('submit', function () {
+    document.getElementById('addBtn').disabled = true;
+    document.getElementById('addBtn').innerText = 'Adding...';
+});
+</script>
+
 
 </body>
 </html>
