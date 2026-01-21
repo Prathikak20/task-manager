@@ -7,7 +7,7 @@
 /* Page */
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f7fb;
+    background: #ecf0f5;
     padding: 30px;
 }
 
@@ -50,7 +50,7 @@ h1 {
 }
 
 .add-form button:hover {
-    background-color: #e09ff7;
+    background-color: #a586b0;
 }
 
 
@@ -59,7 +59,7 @@ form {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
     margin-bottom: 25px;
 }
 
