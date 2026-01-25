@@ -7,7 +7,7 @@
 /* Page */
 body {
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #ecf0f5;
+    background: #a6c0df;
     padding: 30px;
 }
 
